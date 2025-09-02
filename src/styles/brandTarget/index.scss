@@ -1,0 +1,185 @@
+ /* 用来设置当前页面element全局table 选中某行时的背景色*/
+.el-table__body tr.current-row>td{
+  background-color: #f0f9eb !important;
+}
+.red{
+  color:red;
+}
+.el-table__row.current-row {
+  & .empty-container {
+    // background-color: #fff;
+  }
+}
+.el-table th .sort-need-special-css {
+  line-height: 22px;
+  padding: 0;
+  display: inline-block;
+}
+
+.sort-need-special-css {
+  width: 82%;
+  padding:0;
+  .el-col.el-col-10, .el-col.el-col-8{
+    padding:0;
+  }
+  .el-col.el-col-8,.el-col.el-col-10 {
+    color: #2e8ff4;
+  }
+  & +.caret-wrapper {
+    vertical-align: -6px;
+  }
+}
+
+.yester-need-special-css{
+  & +.caret-wrapper {
+    vertical-align: -6px;
+  }
+}
+.empty-container {
+  height: 80px;
+  background-color: #f2f2f2;
+}
+.statisInfo-container {
+  height: 80px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  & .el-row {
+    &:nth-child(2) {
+      margin: 4px 0;
+      box-sizing: border-box;
+    }
+    & .el-progress {
+      &.ft-24 {
+        & .el-progress__text {
+          font-size: 24px!important;
+        }
+      }
+      &.ft-12{
+        & .el-progress__text {
+          font-size: 12px!important;
+        }
+      }
+      &.is-success {
+        & .el-progress-bar__inner {
+          background-color: #67C23A;
+        }
+      }
+      & .el-progress-bar__inner {
+        background-color: #2e8ff4;
+      }
+      & .el-progress__text {
+        width: 39%;
+        text-align: right;
+        font-size: 12px!important;
+      }
+      & .el-progress-bar {
+        width: 92%;
+        & .el-progress-bar__inner {
+          text-align: right;
+        }
+      }
+    }
+    
+  }
+}
+
+.detail-setting-container {
+  .el-form-item--mini .el-form-item__content, .el-form-item--mini .el-form-item__label {
+    line-height:  28px;
+  }
+  & .tableStyle2 td {
+      height: 33px;
+      box-sizing: border-box;
+      padding: 6px 0!important;
+  }
+}
+
+.el-table--border td:first-child .cell {
+  padding: 0 5px;
+}
+
+.el-icon-d-arrow-left {
+  &.noRotate {
+    transform: rotate(0deg);
+  }
+}
+.approval{
+  &.el-table--border th{
+    cursor: pointer;
+  }  
+}
+.text-right{
+  text-align: right;
+}
+.inputNum{
+  & .el-input__inner{
+    text-align: left;
+  }
+}
+.rateAppend{
+  background: #f5f7fa;
+  display: inline-block;
+  height: 28px;
+  line-height: 28px;
+  width: 35px;
+  text-align: center;
+  border: 1px solid #dcdfe6;
+  vertical-align: center;
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+
+}
+.inputRate .el-input__inner{
+  border-radius: 4px 0 0 4px;
+}
+.rateData{
+  .el-form-item__label{
+    padding: 0;
+  }
+  .el-form-item__content{
+    display: flex;
+  }
+}
+.targetColor{
+  color: #606266;
+}
+.approve{
+  border-radius:15px;
+}
+.mr_20{
+  margin-right: 20px;
+}
+.ml_10{
+  margin-left: 10px;
+}
+.rotate-90 {
+  transform: rotate(90deg);
+}
+.statusColor{
+  color:#FF9501
+}
+.approvalTitle {
+  border-top: 3px solid #f0f0f0;
+  border-bottom: 3px solid #f0f0f0;
+}
+.inline-block {
+  display: inline-block;
+}
+.saveBtn{
+  background:#1bcca1;
+  color:#fff;
+}
+.el-table__row--level-1 {
+  .table-tree-node__second {
+    padding: 0 0 0 20px;
+    span {
+      &:nth-child(1) {
+        display: none;
+      }
+      &:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+
+}

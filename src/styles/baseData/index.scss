@@ -1,0 +1,28 @@
+.basic-detail{
+  .red {
+    .el-form-item__label {
+      color: red;
+    }
+    .tips{
+      background: red !important;
+    }
+  }
+  .yellow {
+    .el-input--mini {
+      border-color: #f59a23;
+      & .el-input__inner {
+        border-color: #f59a23;
+      }
+    }
+  }
+  .tips {
+    color: WHITE;
+    font-size: 12px;
+    line-height: 1;
+    background: #f59a23;
+    padding-top: 4px;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+  }
+}

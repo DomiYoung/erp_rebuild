@@ -1,0 +1,19 @@
+.import-opr-container {
+    margin-bottom: 10px;
+}
+
+.el-form-item--mini .el-form-item__content {
+    line-height: 28px;
+}
+
+.tableStyle3 .inputCell {
+    background-color: white !important;
+}
+
+.tableStyle3 .el-table__body tr.current-row>.inputCell {
+    background-color: white !important;
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover>.inputCell {
+    background-color: white !important;
+}

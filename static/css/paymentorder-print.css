@@ -1,0 +1,88 @@
+.fl {
+  float: left;
+}
+.fr {
+  float: right;
+}
+.print-page {
+  width: 220mm;
+  height: 283mm;
+  margin: 0 auto;
+  font-size: 13px;
+  color: #000
+}
+.inline-block{
+  display: inline-block;
+}
+.wth_70 {
+  width: 70px;
+}
+.wth_100 {
+  width: 100px;
+}
+.text-right{
+  text-align: right;
+}
+.print-page .mytable{
+  border: #000;
+  border-collapse: collapse;
+  text-align: left;
+}
+.print-page h2{
+  font-size: 24px;
+  margin: 0 0 10px 0;
+}
+.print-page .mytable strong, .print-page .mytable span{
+  display: inline-block;
+  padding: 2px 5px;
+}
+.print-page .mytable p{
+  margin: 0; 
+  padding: 5px 0;
+}
+.print-page .mytable p span {
+  padding: 0
+}
+.print-page .mytable p:first-child{
+  padding-left: 5px;
+  width: 270px;
+}
+.printTable{
+  margin-top: 5px;
+  border: 1px solid #000 !important;
+  border-bottom: 0 !important;
+}
+.printTable strong{
+  font-weight: bold;
+}
+.el-table .cell{
+  color: #000;
+  padding: 0 5px;
+  line-height: 13px;
+  height: 13px;
+}
+
+/* table边框颜色 */
+.el-table th.is-leaf, .el-table td{
+  border-bottom: 1px solid #000;
+  font-weight: normal;
+}
+.el-table--border th, .el-table--border td{
+  border-right: 1px solid #000;
+}
+.el-table--border th,
+.el-table--border th.gutter:last-of-type {
+  border-bottom: 1px solid #000;
+}
+.el-table .el-table__row td:last-of-type{
+  border-right: 0 !important;
+}
+.el-table th:nth-last-child(2){
+  border-right: 0 !important;
+}
+.amount_total{
+  width: 137px;
+}
+.border_top0 {
+  border-top: 0;
+}

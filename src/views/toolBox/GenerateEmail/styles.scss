@@ -1,0 +1,2295 @@
+/* 字体定义 */
+  @font-face {
+    font-family: 'Source Han Sans SC';
+    src: url('./fonts/SourceHanSansSC-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Source Han Sans SC';
+    src: url('./fonts/SourceHanSansSC-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Source Han Sans SC';
+    src: url('./fonts/SourceHanSansSC-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Tenor Sans';
+    src: url('./fonts/TenorSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* 苹果设计系统变量 */
+  :root {
+    /* Apple Design System Colors */
+    --apple-black: #1d1d1f;
+    --apple-gray-01: #86868b;
+    --apple-gray-02: #515154;
+    --apple-gray-03: #888;
+    --apple-gray-04: #d2d2d7;
+    --apple-gray-05: #e8e8ed;
+    --apple-gray-06: #f5f5f7;
+    --apple-blue: #0071e3;
+    --apple-blue-hover: #0077ed;
+    --apple-green: #34c759;
+    
+    /* Spacing System */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+    --spacing-xxxl: 64px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 980px;
+    
+    /* Transitions */
+    --transition-default: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+
+
+
+
+  /* 整体容器样式 - 适配AppMain布局，允许完整显示 */
+  .generator-container {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Source Han Sans SC', system-ui, sans-serif;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--apple-black);
+    line-height: 1.47059;
+    font-size: 17px;
+    box-sizing: border-box;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: visible; /* 允许内容完全显示 */
+    min-height: calc(100vh - 94px); /* 与AppMain保持一致 */
+  }
+
+  /* 画布背景 - 适配容器布局 */
+  .canvas-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 主背景：白色 */
+    background: #F9FAFB;
+    z-index: -1;
+    
+    /* 点状纹理层 */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* 点状图案：主题色，透明度8%，2px圆点，28px间距 */
+      background-image: radial-gradient(circle at 2px 2px, rgba(0, 77, 154, 0.08) 2px, transparent 0);
+      background-size: 28px 28px;
+      /* 中心渐隐效果 - 签名区域更干净，边缘更密集 */
+      mask: radial-gradient(ellipse 80% 60% at center, transparent 20%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,1) 100%);
+      -webkit-mask: radial-gradient(ellipse 80% 60% at center, transparent 20%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,1) 100%);
+    }
+  }
+
+  /* 顶部工具栏 - 优化笔记本屏幕适配 */
+  .top-toolbar {
+    position: fixed;
+    top: 100px; /* 减少顶部距离 */
+    right: 380px; /* 紧贴右侧面板 */
+    width: auto; /* 自适应宽度 */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    border-radius: 24px; /* 更圆润的胶囊形状 */
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 77, 154, 0.1);
+  }
+
+  .toolbar-content {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* 模式切换和导出按钮之间的间距 */
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+  }
+
+  /* 模式切换器 - 紧凑设计 */
+  .mode-switcher {
+    display: flex;
+    align-items: center;
+  }
+
+  .mode-toggle {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 77, 154, 0.1);
+    border-radius: 20px;
+    padding: 2px;
+    position: relative;
+    border: 1px solid rgba(0, 77, 154, 0.15);
+  }
+
+  .toggle-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px; /* 更紧凑的内边距 */
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px; /* 稍小的字体 */
+    font-weight: 500;
+    color: #666;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .toggle-option.active {
+    color: white;
+    background: linear-gradient(135deg, #004D9A 0%, #003A7A 100%);
+    box-shadow: 0 2px 6px rgba(0, 77, 154, 0.3);
+  }
+
+  .toggle-option i {
+    font-size: 14px; /* 稍小的图标 */
+  }
+
+  /* 工具栏导出按钮已移除，现在在面板头部 */
+
+  /* 右侧浮动表单面板 - 优化笔记本屏幕适配 */
+  .floating-form-panel {
+    position: fixed;
+    top: 100px; /* 减少顶部距离 */
+    right: 10px;
+    width: 340px;
+    height: calc(100vh - 120px); /* 大幅减少高度限制，适配笔记本 */
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border-radius: 16px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
+    z-index: 999;
+    border: 1px solid rgba(229, 231, 235, 0.2) !important;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    border-bottom: 1px solid rgba(0, 77, 154, 0.1);
+    background: linear-gradient(135deg, rgba(0, 77, 154, 0.02) 0%, rgba(0, 77, 154, 0.06) 100%);
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #004D9A;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  /* 移除面板切换按钮样式 */
+  /* .panel-toggle 样式已移除 */
+
+  .panel-content {
+    height: calc(100% - 80px);
+    overflow-y: auto;
+    padding: 24px;
+    transition: all 0.4s ease;
+    /* 优化滚动条样式 */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 77, 154, 0.3) transparent;
+  }
+
+  .panel-content::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .panel-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .panel-content::-webkit-scrollbar-thumb {
+    background: rgba(0, 77, 154, 0.3);
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .panel-content:hover::-webkit-scrollbar-thumb {
+    opacity: 1;
+  }
+
+  .panel-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 77, 154, 0.5);
+  }
+
+  .panel-content.collapsed {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 主画布预览区域 - 优化笔记本屏幕适配 */
+  .main-canvas {
+    position: absolute;
+    top: 50px; /* 大幅减少顶部距离 */
+    left: 20px;
+    right: 380px; /* 为面板宽度留出空间 */
+    bottom: 40px; /* 大幅减少底部距离 */
+    display: flex;
+    align-items: center; /* 恢复居中 */
+    justify-content: center;
+    padding: 15px; /* 减少内边距 */
+    z-index: 500; /* 低于工具栏的z-index */
+    overflow: visible; /* 允许内容完全显示 */
+    min-width: 400px;
+  }
+
+  .canvas-content {
+    display: flex;
+    align-items: center; /* 恢复居中 */
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  /* 表单内导出按钮区域样式 */
+  .export-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 16px 0;
+  }
+
+  /* 面板导出按钮 */
+  .panel-export-btn {
+    background: #004D9A !important;
+    border-color: #004D9A !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    
+    &:hover:not(.is-loading) {
+      background: #005BB5 !important;
+      border-color: #005BB5 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 91, 181, 0.25);
+    }
+
+    &:active:not(.is-loading) {
+      transform: translateY(0);
+      box-shadow: 0 1px 4px rgba(0, 77, 154, 0.2);
+    }
+
+    &.is-loading {
+      background: #0066CC !important;
+      border-color: #0066CC !important;
+      cursor: not-allowed;
+    }
+
+    i {
+      font-size: 12px !important;
+    }
+  }
+
+  @keyframes scanningEffect {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+
+
+
+
+
+
+
+  /* Element UI 按钮样式统一 */
+  .el-button.has-icon {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .el-button.has-icon i {
+    margin-right: 6px;
+  }
+
+
+
+  /* 表单网格布局调整 */
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 减小表单卡片之间的间距 */
+  }
+
+  /* 表单卡片 - 现代半透明设计 */
+  .form-card {
+    background: rgba(255, 255, 255, 0.75) !important; /* 强制半透明背景 */
+    backdrop-filter: blur(15px) !important; /* 强化毛玻璃效果 */
+    -webkit-backdrop-filter: blur(15px) !important; /* Safari兼容 */
+    border-radius: 18px; /* 精致圆角 */
+    padding: 16px; /* 紧凑内边距 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6) !important; /* 增强阴影 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(229, 231, 235, 0.15) !important; /* 更淡的边框 */
+    margin-bottom: 0;
+  }
+
+  .form-card:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.92); /* 更不透明的hover效果 */
+    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6); /* 精致hover阴影 */
+  }
+
+  /* 呼吸动画 */
+  @keyframes breathe {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    50% { 
+      transform: scale(1.005);
+      opacity: 1;
+    }
+  }
+
+  /* 卡片头部 */
+  .card-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 77, 154, 0.1);
+    padding-bottom: 6px; /* 减小下边距，让内容更聚焦 */
+    margin-bottom: 12px; /* 减小下边距 */
+  }
+
+  .card-icon {
+    font-size: 16px;
+    margin-right: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #004D9A; /* 改为纯色 */
+    border-radius: 12px; /* 更圆润 */
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 77, 154, 0.2);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #004D9A;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* 进一步减小间距，让内容更紧凑 */
+  }
+
+  .form-row {
+    margin-bottom: 6px; /* 进一步减小行高到6px，让内容更紧凑 */
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* 移除旧的浮动输入框样式，已被Element UI替代 */
+
+  /* 移除旧的尺寸样式类，已被Element UI替代 */
+
+  /* 旧的邮箱输入组合样式已被Element UI替代 */
+
+  /* Element UI 现代输入框统一样式 - 符合设计要求的8px圆角 */
+  .modern-input {
+    width: 100%;
+    
+    .el-input__inner {
+      height: 40px;
+      line-height: 40px;
+      border: 1px solid rgba(209, 213, 219, 0.5);
+      border-radius: 10px; /* 更圆润 */
+      background: rgba(255, 255, 255, 0.7); /* 更透明的背景 */
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 13px;
+      padding-left: 50px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .el-input__inner:focus {
+      border-color: #004D9A;  /* 符合设计要求 */
+      background: rgba(255, 255, 255, 1);
+      box-shadow: none;
+    }
+    
+    .el-input__prefix {
+      left: 16px;
+      
+      .el-input__icon {
+        color: rgba(107, 114, 128, 0.6);
+        font-size: 18px;
+        line-height: 50px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+    
+    &.is-focus .el-input__prefix .el-input__icon {
+      color: #1A4C95;
+    }
+  }
+
+  /* Element UI 现代文本域统一样式 - 符合设计要求的8px圆角 */
+  .modern-textarea {
+    width: 100%;
+    
+    .el-textarea__inner {
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      border-radius: 8px;  /* 符合设计要求 */
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      padding: 14px 18px;
+      line-height: 1.4;
+      font-family: inherit;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 52px;
+    }
+    
+    .el-textarea__inner:focus {
+      border-color: #004D9A;  /* 符合设计要求 */
+      background: rgba(255, 255, 255, 1);
+      box-shadow: none;
+    }
+    
+    .el-input__count {
+      background: transparent;
+      font-size: 12px;
+      color: rgba(107, 114, 128, 0.7);
+      right: 16px;
+      bottom: 8px;
+    }
+  }
+
+  /* Element UI 现代选择框统一样式 - 符合设计要求的8px圆角 */
+  .modern-select {
+    width: 100%;
+    
+    .el-input {
+      .el-input__inner {
+        height: 40px;
+        line-height: 40px;
+        border: 1px solid rgba(209, 213, 219, 0.5);
+        border-radius: 10px; /* 更圆润 */
+        background: rgba(255, 255, 255, 0.7); /* 更透明的背景 */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 13px;
+        padding: 0 30px 0 20px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .el-input__inner:focus {
+        border-color: #004D9A;  /* 符合设计要求 */
+        background: rgba(255, 255, 255, 1);
+        box-shadow: none;
+      }
+    }
+    
+    .el-input__suffix {
+      right: 16px;
+      
+      .el-input__suffix-inner {
+        .el-select__caret {
+          color: rgba(107, 114, 128, 0.6);
+          font-size: 14px;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+      }
+    }
+    
+    &:hover .el-input__suffix .el-select__caret {
+      color: #1A4C95;
+    }
+  }
+
+  /* 邮箱输入容器样式 - 符合设计要求的8px圆角 */
+  .email-input-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    border: 1px solid rgba(209, 213, 219, 0.5);
+    border-radius: 10px; /* 更圆润 */
+    background: rgba(255, 255, 255, 0.7); /* 更透明的背景 */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      border-color: rgba(0, 77, 154, 0.4);
+    }
+
+    &:focus-within {
+      border-color: #004D9A;  /* 符合设计要求 */
+      background: rgba(255, 255, 255, 1);
+      box-shadow: 0 0 0 2px rgba(0, 77, 154, 0.1);
+    }
+
+    .email-icon {
+      position: absolute;
+      left: 16px;
+      color: rgba(107, 114, 128, 0.6);
+      font-size: 18px;
+      z-index: 2;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:focus-within .email-icon {
+      color: #004D9A;  /* 符合设计要求 */
+    }
+
+    .email-user-part {
+      flex: 1;
+      margin-left: 0;
+      
+      .el-input__inner {
+        border: none !important;
+        background: transparent !important;
+        height: 38px !important;
+        line-height: 38px;
+        font-size: 13px;
+        padding-left: 50px !important;
+        padding-right: 8px !important;
+        box-shadow: none !important;
+        outline: none !important;
+      }
+      
+      .el-input__inner:focus {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+    }
+
+    .email-separator {
+      color: rgba(107, 114, 128, 0.6);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 0 4px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:focus-within .email-separator {
+      color: #004D9A;  /* 符合设计要求 */
+    }
+
+    .email-domain-part {
+      min-width: 110px;
+      max-width: 136px;
+      margin-right: 8px;
+      
+      .el-input {
+        .el-input__inner {
+          border: none !important;
+          background: transparent !important;
+          height: 38px !important;
+          line-height: 38px;
+          font-size: 13px !important;
+          padding: 0 28px 0 6px !important;
+          color: #606266;
+          font-weight: 500;
+          box-shadow: none !important;
+          outline: none !important;
+        }
+        
+        .el-input__inner:focus {
+          background: transparent !important;
+          color: #004D9A;  /* 符合设计要求 */
+          border: none !important;
+          box-shadow: none !important;
+        }
+
+        .el-input__suffix {
+          right: 6px;
+          
+          .el-input__suffix-inner {
+            .el-select__caret {
+              color: rgba(107, 114, 128, 0.6);
+              font-size: 14px;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+          }
+        }
+      }
+
+      &:hover .el-input .el-input__suffix .el-select__caret {
+        color: #004D9A;  /* 符合设计要求 */
+      }
+
+      &.is-focus .el-input .el-input__inner {
+        color: #004D9A;  /* 符合设计要求 */
+      }
+    }
+  }
+
+  /* 邮箱下拉选项优化 */
+  .el-select-dropdown {
+    .el-select-dropdown__item {
+      font-size: 14px;
+      padding: 8px 16px;
+      
+      &:hover {
+        background-color: rgba(26, 76, 149, 0.1);
+        color: #1A4C95;
+      }
+      
+      &.selected {
+        background-color: #1A4C95;
+        color: white;
+        font-weight: 500;
+      }
+    }
+  }
+
+
+  /* 邮件签名卡片 - 恢复原先的蓝色背景设计 */
+  .signature-card {
+    width: 1200px;                /* 固定宽度（4:1比例） */
+    height: 300px;                 /* 固定高度（4:1比例） */
+    max-width: 1200px;
+    position: relative;
+    overflow: hidden;
+    background-image: url('../../../assets/email/email_background.png');
+    /* 确保背景图片完全覆盖，消除白边 */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%; /* 强制拉伸填满，确保无白边 */
+    background-color: #004D9A; /* 备用背景色，确保无白边 */
+    margin: 0 auto;    /* 水平居中 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* 保持阴影 */
+    /* 实时更新动画 */
+    transition: all 0.2s ease;
+    
+    /* 导出时确保背景完全覆盖 */
+    &.exporting {
+      transform: none !important;
+      transition: none !important;
+      background-size: 100% 100% !important; /* 确保导出时背景覆盖完整 */
+      background-position: center center !important;
+      margin: 0 !important; /* 移除任何边距 */
+      padding: 0 !important; /* 移除任何内边距 */
+      border: none !important; /* 移除任何边框 */
+      box-shadow: none !important; /* 移除阴影避免影响导出 */
+    }
+  }
+
+  /* 打印状态样式 */
+  .signature-card.printing {
+    filter: brightness(1.1) contrast(1.05);
+    animation: printPulse 2s ease-in-out infinite;
+  }
+  
+  /* 实时更新动画样式 - 符合设计要求的200ms淡入淡出 */
+  .signature-card.updating {
+    animation: updateFade 0.2s ease-in-out;
+  }
+
+  @keyframes printPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.002); }
+  }
+  
+  /* 实时更新淡入淡出动画 */
+  @keyframes updateFade {
+    0% { 
+      opacity: 1; 
+    }
+    50% { 
+      opacity: 0.7; 
+      transform: scale(0.999);
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1);
+    }
+  }
+
+  /* 增强扫描线动画 */
+  .scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(26, 76, 149, 0.3) 20%, 
+      rgba(26, 76, 149, 1) 50%, 
+      rgba(26, 76, 149, 0.3) 80%, 
+      transparent 100%);
+    box-shadow: 
+      0 0 20px rgba(26, 76, 149, 0.8),
+      0 0 40px rgba(26, 76, 149, 0.4),
+      0 2px 8px rgba(26, 76, 149, 0.6);
+    animation: scanMove 2.5s ease-in-out infinite;
+    z-index: 10;
+    border-radius: 2px;
+  }
+
+  .scan-line::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(26, 76, 149, 0.1) 20%, 
+      rgba(26, 76, 149, 0.3) 50%, 
+      rgba(26, 76, 149, 0.1) 80%, 
+      transparent 100%);
+    filter: blur(2px);
+    animation: scanGlow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes scanMove {
+    0% { 
+      transform: translateY(-10px); 
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% { 
+      transform: translateY(400px); 
+      opacity: 0; 
+    }
+  }
+
+  @keyframes scanGlow {
+    0%, 100% { 
+      opacity: 0.3;
+    }
+    50% { 
+      opacity: 0.8;
+    }
+  }
+
+  /* 打印进度条容器 */
+  .print-progress-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    z-index: 15;
+    min-width: 280px;
+  }
+
+  /* 进度条 */
+  .print-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(26, 76, 149, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .print-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1A4C95, #0D2644);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    position: relative;
+  }
+
+  .print-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.2) 30%,
+      rgba(255, 255, 255, 0.8) 50%, 
+      rgba(255, 255, 255, 0.2) 70%,
+      transparent 100%);
+    animation: progressShine 1.8s ease-in-out infinite;
+    border-radius: 3px;
+  }
+
+  .print-progress-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, 
+      rgba(255, 255, 255, 0.3) 0%, 
+      transparent 50%, 
+      rgba(0, 0, 0, 0.1) 100%);
+    border-radius: 3px;
+  }
+
+  @keyframes progressShine {
+    0% { 
+      transform: translateX(-120%); 
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% { 
+      transform: translateX(120%); 
+      opacity: 0;
+    }
+  }
+
+  /* 打印状态文字 */
+  .print-status {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1d1f;
+    text-align: center;
+  }
+
+  /* 彩纸动画 */
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    border-radius: 2px;
+    animation: confettiFall 3s linear infinite;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(400px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* 签名头部区域 - 作为定位容器，添加微妙呼吸效果 */
+  .signature-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    animation: contentBreathe 6s ease-in-out infinite;
+  }
+
+  /* 内容区域呼吸动画 */
+  @keyframes contentBreathe {
+    0%, 100% { 
+      opacity: 0.95;
+    }
+    50% { 
+      opacity: 1;
+    }
+  }
+
+  /* 姓名 - 固定像素定位，恢复白色文字 */
+  .signature-name {
+    position: absolute;
+    top: 22px;          /* 距顶部40px */
+    left: 40px;         /* 左侧50px边距 */
+    font-size: 30px;    /* 网页版合适的姓名字号 */
+    font-weight: 700;
+    margin: 0;
+    color: white;       /* 恢复白色 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* 恢复阴影 */
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .name-chinese {
+    font-family: 'Source Han Sans SC';
+    display: inline-block;
+    
+    /* 默认情况（3个或以上汉字）正常显示 */
+    letter-spacing: normal;
+    
+    /* 当只有2个汉字时，通过增加字符间距来左右拓展，占用3个汉字的宽度 */
+    &[data-length="2"] {
+      /* 
+       * 针对2个汉字的拓展显示：
+       * - 设置固定的最小宽度为3个字符的宽度
+       * - 使用合适的letter-spacing让2个字均匀分布在3个字的空间内
+       * - 0.5em的间距可以让2个字左右拓展开，看起来更均衡
+       */
+      min-width: 3em;
+      letter-spacing: 0.5em;
+      text-align: justify; /* 使用两端对齐让字符分布更均匀 */
+      text-align-last: justify; /* 确保最后一行也两端对齐 */
+    }
+    
+    /* 1个汉字时（极少见情况），也拓展宽度 */
+    &[data-length="1"] {
+      min-width: 3em;
+      letter-spacing: 2em;
+      text-align: center; /* 单个字居中显示 */
+    }
+  }
+
+  .name-separator {
+    font-family: 'Source Han Sans SC';
+    margin: 0 8px 0 0;
+  }
+
+  .name-english {
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+  }
+
+  /* 品牌Logo容器 */
+  .logo-brand-container {
+    position: absolute;
+    top: 254px;
+    left: 720px;          /* 调整到安全范围内 */
+    z-index: 3;
+    height: 40px;
+  }
+
+  .logo-brand-icon {
+    display: block;
+    height: 98px;
+    width: auto;
+    height: 22px;
+  }
+
+  /* 电话图标容器 */
+  .contact-phone-container {
+    position: absolute;
+    top: 172px;
+    left: 40px;
+    z-index: 3;
+  }
+
+  .contact-phone-icon {
+    display: block;
+    height: 17px;
+    width: auto;
+  }
+
+  /* 邮箱图标容器 */
+  .contact-email-container {
+    position: absolute;
+    top: 172px;
+    left: 235px;
+    z-index: 3;
+  }
+
+  .contact-email-icon {
+    display: block;
+    height: 17px;
+    width: auto;
+  }
+
+  /* 地址图标容器 */
+  .contact-poi-container {
+    position: absolute;
+    top: 240px;
+    left: 40px;
+    z-index: 3;
+  }
+
+  .contact-poi-icon {
+    display: block;
+    height: 18px;
+    width: auto;
+  }
+
+  /* 网址图标容器 */
+  .contact-web-container {
+    position: absolute;
+    top: 206px;
+    left: 40px;
+    z-index: 3;
+  }
+
+  .contact-web-icon {
+    display: block;
+    height: 18px;
+    width: auto;
+  }
+
+  /* 地点Logo容器 */
+  .logo-place-container {
+    position: absolute;
+    top: 22px;
+    left: 702px;          /* 调整到安全范围内 */
+    z-index: 3;
+  }
+
+  .logo-place-icon {
+    display: block;
+    height: 68px;
+    width: auto;
+  }
+
+  /* 中文职位 - 固定像素定位，恢复白色文字 */
+  .signature-title-chinese {
+    position: absolute;
+    top: 88px;          /* 距顶部90px */
+    left: 40px;         /* 左侧50px边距 */
+    font-size: 18px;    /* 调整中文职位字号 */
+    font-weight: 400;
+    margin: 0;
+    color: white;       /* 恢复白色 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* 恢复阴影 */
+    font-family: 'Source Han Sans SC';
+    line-height: 1.4;
+    white-space: pre-wrap;
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 英文职位 - 固定像素定位，恢复白色文字 */
+  .signature-title-english {
+    position: absolute;
+    top: 116px;         /* 距顶部120px */
+    left: 40px;         /* 左侧50px边距 */
+    font-size: 14px;    /* 缩短英文职位字号 */
+    font-weight: 400;
+    margin: 0;
+    color: white;       /* 恢复白色 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* 恢复阴影 */
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    line-height: 1.4;
+    white-space: pre-wrap;
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 联系方式区域 - 作为定位容器，恢复白色文字 */
+  .signature-contact {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    color: white;       /* 恢复白色 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* 恢复阴影 */
+    font-family: 'Source Han Sans SC';
+  }
+
+  .contact-row {
+    /* 保留用于组织结构，但子元素使用绝对定位 */
+    position: relative;
+  }
+
+  .contact-item {
+    font-size: 15px;   /* 网页版合适的联系方式字号 */
+    font-weight: 400;
+    font-family: 'Source Han Sans SC';
+  }
+
+  /* 电话联系方式样式 - 固定像素定位 */
+  .contact-phone {
+    position: absolute;
+    left: 71px;
+    top: 172px;    /* 距底部100px */
+    font-size: 15px;   /* 网页版合适的电话字号 */
+    font-weight: 400;
+    font-family: 'Tenor Sans';
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 邮件联系方式样式 - 固定像素定位 */
+  .contact-email {
+    position: absolute;
+    left: 262px;
+    top: 170px;    /* 距底部100px，与电话同一水平线 */
+    font-size: 15px;   /* 网页版合适的邮箱字号 */
+    font-weight: 400;
+    font-family: 'Tenor Sans';
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 网址样式 - 固定像素定位 */
+  .contact-website {
+    position: absolute;
+    left: 70px;
+    top: 206px;     /* 距底部70px */
+    font-size: 15px;   /* 网页版合适的网址字号 */
+    font-weight: 400;
+    font-family: 'Tenor Sans';
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 地址样式 - 固定像素定位 */
+  .contact-address {
+    position: absolute;
+    left: 71px;
+    top: 240px;     /* 距底部20px */
+    font-size: 16px;   /* 网页版合适的地址字号 */
+    font-weight: 400;
+    font-family: 'Source Han Sans SC';
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  .address-chinese {
+    font-size: 13px;   /* 网页版合适的中文地址字号 */
+    font-family: 'Source Han Sans SC';
+    margin-bottom: 2px;
+    letter-spacing: 0.1em;  /* 加宽中文字符间距 */
+  }
+
+  .address-english {
+    font-size: 13px;   /* 网页版合适的英文地址字号 */
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 邮箱用户名部分样式 */
+  .email-user {
+    font-weight: 400;
+  }
+
+  /* 邮箱域名部分样式 */
+  .email-domain {
+    font-weight: 400;
+  }
+
+
+  /* Element UI 按钮样式统一 */
+  .el-button.has-icon {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: #004D9A !important;
+    border-color: #004D9A !important;
+    box-shadow: 0 4px 12px rgba(0, 77, 154, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .el-button.has-icon i {
+    margin-right: 6px;
+  }
+
+  .el-button.has-icon:hover {
+    background-color: #003A7A !important;
+    border-color: #003A7A !important;
+  }
+
+  /* 导出按钮组样式 */
+  .export-button-group {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 77, 154, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.8); /* 增强阴影 */
+  }
+
+  .export-button-group .el-button {
+    background-color: #004D9A !important;
+    border-color: #004D9A !important;
+    color: white !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .export-button-group .el-button:first-child {
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  .export-button-group .el-button:last-child {
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  .export-button-group .el-button:only-child {
+    border-radius: 8px !important;
+  }
+
+  .export-button-group .el-button:hover {
+    background-color: #003A7A !important;
+    border-color: #003A7A !important;
+    z-index: 1;
+    position: relative;
+  }
+
+  /* 下拉菜单样式 */
+  .el-dropdown-menu {
+    border: 1px solid rgba(0, 77, 154, 0.1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .el-dropdown-menu__item {
+    color: #004D9A !important;
+    transition: all 0.3s ease;
+  }
+
+  .el-dropdown-menu__item:hover {
+    background-color: #f5f5f5 !important;
+    color: #003A7A !important;
+  }
+
+  .el-dropdown-menu__item i {
+    color: #004D9A !important;
+    margin-right: 8px;
+  }
+
+  /* Element UI 按钮组样式覆盖 */
+  .el-button-group {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .el-button-group .el-button {
+    border-radius: 0 !important;
+  }
+
+  .el-button-group .el-button:first-child {
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  .el-button-group .el-button:last-child {
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  .el-button-group .el-button:only-child {
+    border-radius: 8px !important;
+  }
+
+  /* 消除按钮组中间的边框重叠 */
+  .el-button-group .el-button + .el-button {
+    margin-left: -1px;
+  }
+
+
+
+
+
+
+  /* 无障碍设计 */
+  *:focus-visible {
+    outline: 2px solid var(--apple-blue);
+    outline-offset: 2px;
+  }
+
+  /* 平滑滚动 */
+  html {
+    scroll-behavior: smooth;
+  }
+
+
+
+
+  /* 针对小屏幕的签名卡片缩放 */
+  @media (max-width: 1200px) {
+    .signature-card {
+      transform: scale(calc(100vw / 1200));
+      transform-origin: top left;
+    }
+  }
+
+
+
+  /* ===== 商务名片样式 ===== */
+  .business-card {
+    /* 界面显示用适中尺寸，保持 759:1625 比例 */
+    width: 400px;
+    height: 855px;
+    background-image: url('../../../assets/email/email_background.png');
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0 auto; /* 移除固定上边距，实现真正的垂直居中 */
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* 导出时移除所有缩放效果 */
+    &.exporting {
+      transform: none !important;
+      transition: none !important;
+      margin-top: 40px; /* 导出时恢复原始边距 */
+    }
+  }
+
+  .business-card-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 30px 56px;
+    color: white;
+  }
+
+  .card-brand-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .brand-logo {
+    margin-bottom: 20px;
+  }
+
+  .brand-logo-img {
+    height: 48px;
+    width: auto;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Source Han Sans SC';
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .brand-slogan {
+    font-size: 14px;
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  /* 中间姓名职位区域 */
+  .card-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-name {
+    font-size: 28px;   /* 网页版合适的名片姓名字号 */
+    margin-bottom: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .card-name-chinese {
+    font-family: 'Source Han Sans SC';
+    display: inline-block;
+    
+    /* 默认情况（3个或以上汉字）正常显示 */
+    letter-spacing: normal;
+    
+    /* 当只有2个汉字时，通过增加字符间距来左右拓展，占用3个汉字的宽度 */
+    &[data-length="2"] {
+      /* 
+       * 针对2个汉字的拓展显示：
+       * - 设置固定的最小宽度为3个字符的宽度
+       * - 使用合适的letter-spacing让2个字均匀分布在3个字的空间内
+       * - 0.5em的间距可以让2个字左右拓展开，看起来更均衡
+       */
+      min-width: 3em;
+      letter-spacing: 0.5em;
+      text-align: justify; /* 使用两端对齐让字符分布更均匀 */
+      text-align-last: justify; /* 确保最后一行也两端对齐 */
+    }
+    
+    /* 1个汉字时（极少见情况），也拓展宽度 */
+    &[data-length="1"] {
+      min-width: 3em;
+      letter-spacing: 2em;
+      text-align: center; /* 单个字居中显示 */
+    }
+  }
+
+  .card-name-separator {
+    font-family: 'Source Han Sans SC';
+    margin: 0 10px; /* 按比例缩小 */
+  }
+
+  .card-name-english {
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    margin-left: 6px;
+  }
+
+  .card-title-chinese {
+    font-size: 17px;   /* 调整中文职位字号 */
+    font-family: 'Source Han Sans SC';
+    max-width: 300px;
+    word-wrap: break-word;
+    white-space: normal;
+    letter-spacing: 0.1em;  /* 加宽中文字符间距 */
+  }
+
+  .card-title-english {
+    font-size: 13px;   /* 缩短英文职位字号 */
+    font-weight: 400;
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    max-width: 250px; /* 比中文职位更窄 */
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  /* 底部区域 */
+  .card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* 联系信息与二维码区域 */
+  .card-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .card-contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 30px 0;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card-contact-item {
+    font-size: 16px;   /* 参考标准名片调整后的联系方式字号，对应22px的比例 */
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    line-height: 1.5;
+    max-width: 300px;
+    word-wrap: break-word;
+    white-space: normal;
+    letter-spacing: 0.05em;  /* 加宽中文字符间距 */
+  }
+
+  /* 地址区域 */
+  .card-address-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0 0 0;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card-address-chinese {
+    font-size: 13px;   /* 参考标准名片调整后的中文地址字号 */
+    margin-bottom: 4px;
+    font-family: 'Source Han Sans SC';
+    max-width: 300px;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+    letter-spacing: 0.2em;  /* 加宽中文字符间距 */
+  }
+
+  .card-address-english, .card-website {
+    font-size: 12px;   /* 参考标准名片调整后的英文地址和网址字号 */
+    font-family: 'Tenor Sans', 'Source Han Sans SC';
+    max-width: 300px;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .card-address-english {
+    max-width: 250px;
+  }
+
+  .card-website {
+    margin-top: 10px;
+    max-width: 250px;
+  }
+
+  /* 网站区域 */
+  .card-website-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .card-website-info .card-contact-item {
+    max-width: 300px;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  /* 二维码区域 */
+  .card-qr-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0;
+    flex-shrink: 0;
+  }
+
+  .card-qr-code {
+    width: 100px;
+    height: 100px;
+    background: white;
+  }
+
+  /* 合作伙伴区域 */
+  .card-partners {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .card-partners-logos {
+    height: 56px;
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* 响应式名片 */
+  @media (max-width: 1200px) {
+    .business-card {
+      transform: scale(calc(100vw / 1200));
+      transform-origin: top center;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .business-card {
+      width: 90vw;
+      height: calc(90vw * 1625 / 759);
+      transform: none;
+    }
+    
+    .business-card-content {
+      padding: 60px 40px;
+    }
+    
+    .card-name {
+      font-size: 56px;
+    }
+    
+    .card-title-chinese {
+      font-size: 28px;
+    }
+    
+    .card-contact-item {
+      font-size: 20px;
+    }
+  }
+
+  /* ===== 新的响应式设计 ===== */
+
+  /* 小尺寸笔记本屏幕优化 (1280px及以下，如13寸和部分14寸笔记本) */
+  @media (max-width: 1280px) {
+    .floating-form-panel {
+      width: 280px;
+    }
+
+    .main-canvas {
+      right: 300px;
+      min-width: 380px;
+      left: 10px;
+      padding: 10px;
+    }
+
+    .top-toolbar {
+      right: 300px; /* 紧贴缩小后的面板 */
+      left: auto; /* 移除左侧定位，让其自动调整宽度 */
+    }
+
+    .panel-content {
+      padding: 12px; /* 进一步减少内边距 */
+    }
+
+    .form-card {
+      padding: 8px; /* 更紧凑的表单卡片 */
+      margin-bottom: 4px;
+    }
+
+    .card-content {
+      gap: 4px; /* 进一步缩小表单间距 */
+    }
+
+    .form-row {
+      margin-bottom: 4px; /* 减小行间距 */
+    }
+
+    .card-header {
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .card-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+    }
+
+    .signature-card {
+      transform: scale(0.85); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.7); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    /* 输入框也相应调整 */
+    .modern-input .el-input__inner,
+    .modern-select .el-input .el-input__inner {
+      height: 38px;
+      line-height: 38px;
+      font-size: 14px;
+    }
+
+    .modern-textarea .el-textarea__inner {
+      font-size: 14px;
+      padding: 12px 16px;
+    }
+
+    /* 导出按钮调整 */
+    .form-export-button {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    /* 邮箱输入容器调整 */
+    .email-input-container {
+      height: 38px;
+      
+      .email-user-part .el-input__inner {
+        height: 36px !important;
+        line-height: 36px;
+        padding-left: 46px !important;
+      }
+
+      .email-domain-part .el-input .el-input__inner {
+        height: 36px !important;
+        line-height: 36px;
+        font-size: 13px !important;
+      }
+
+      .email-icon {
+        font-size: 16px;
+        left: 14px;
+      }
+    }
+  }
+
+  /* 极小屏幕紧急处理 (当宽度小于1200px时) */
+  @media (max-width: 1200px) {
+    .generator-container {
+      overflow-x: auto; /* 允许水平滚动作为最后手段 */
+    }
+
+    .main-canvas {
+      min-width: 400px; /* 进一步减小最小宽度 */
+      right: 280px;
+    }
+
+    .floating-form-panel {
+      width: 260px; /* 最小可用面板宽度 */
+    }
+
+    .top-toolbar {
+      right: 280px;
+      left: auto;
+    }
+
+    .signature-card {
+      transform: scale(0.75); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.6); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+  }
+
+  /* 14寸笔记本和中等屏幕优化 */
+  @media (max-width: 1366px) and (min-width: 1281px) {
+    .floating-form-panel {
+      width: 320px; /* 缩小面板宽度 */
+    }
+
+    .main-canvas {
+      right: 340px; /* 为缩小的面板调整画布空间 */
+    }
+
+    .top-toolbar {
+      right: 340px; /* 紧贴面板 */
+      left: auto;
+    }
+
+    .panel-content {
+      padding: 16px; /* 减少内边距节省空间 */
+    }
+
+    .form-card {
+      padding: 12px; /* 紧凑表单卡片 */
+      margin-bottom: 8px;
+    }
+
+    .card-content {
+      gap: 6px; /* 进一步缩小表单间距 */
+    }
+
+    .signature-card {
+      transform: scale(0.95); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.8); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+  }
+
+  /* 平板响应式 */
+  @media (max-width: 1024px) {
+    .floating-form-panel {
+      width: 300px; /* 进一步缩小面板 */
+    }
+
+    .main-canvas {
+      right: 320px; /* 调整为对应新的面板宽度 */
+    }
+
+    .top-toolbar {
+      right: 320px; /* 紧贴面板 */
+      left: auto;
+    }
+
+    .toolbar-left {
+      gap: 24px;
+    }
+
+    .mode-switcher .toggle-option {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .signature-card {
+      transform: scale(0.9); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.75); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+  }
+
+  /* 手机响应式 */
+  @media (max-width: 768px) {
+    .top-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 0 16px;
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.95); /* 手机端保留背景以保证可读性 */
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 77, 154, 0.1);
+    }
+
+    .floating-form-panel {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(100vh - 56px);
+      max-height: none;
+      border-radius: 0;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .main-canvas {
+      top: 56px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px;
+    }
+
+    .toolbar-left {
+      gap: 16px;
+    }
+
+    .mode-switcher .toggle-option span {
+      display: none;
+    }
+
+    .logo-text {
+      font-size: 18px;
+    }
+
+    .signature-card {
+      transform: scale(0.9); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.7); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+  }
+
+  /* 小屏手机响应式 */
+  @media (max-width: 480px) {
+    .logo-section {
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+
+    .logo-text {
+      font-size: 16px;
+    }
+
+    .panel-content {
+      padding: 16px;
+    }
+
+    .form-card {
+      padding: 12px;
+    }
+
+    .card-header {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+
+    .card-content {
+      gap: 12px;
+    }
+
+    .signature-card {
+      transform: scale(0.75); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+
+    .business-card {
+      transform: scale(0.5); /* 放大显示比例 */
+      transform-origin: center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+  }
+
+  /* 附件上传样式 */
+  .attachment-uploader {
+    width: 100%;
+    
+    .el-upload {
+      width: 100%;
+      
+      .el-button {
+        background-color: #004D9A !important;
+        border-color: #004D9A !important;
+        border-radius: 8px;
+        
+        &:hover {
+          background-color: #003A7A !important;
+          border-color: #003A7A !important;
+        }
+      }
+    }
+    
+    .el-upload__tip {
+      font-size: 12px;
+      color: rgba(107, 114, 128, 0.7);
+      margin-top: 8px;
+      text-align: center;
+    }
+  }
+
+  /* 二维码左右布局 */
+  .qr-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  
+  .qr-upload-section {
+    flex: 1;
+    min-width: 0; /* 允许弹性收缩 */
+  }
+  
+  .qr-preview-section {
+    flex: 0 0 120px; /* 固定宽度120px */
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* 二维码占位符 */
+  .qr-placeholder {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed rgba(0, 77, 154, 0.3);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 77, 154, 0.5);
+    font-size: 12px;
+    
+    i {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 11px;
+    }
+  }
+
+  .attachment-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(0, 77, 154, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 77, 154, 0.1);
+    
+    .preview-image {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(229, 231, 235, 0.6);
+    }
+    
+    .el-button {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+  }
+
+  /* 苹果电脑和主流笔记本屏幕优化 */
+  
+  /* MacBook Pro 13"/14" (1440x900, 1512x982 等) */
+  @media (max-height: 982px) and (min-height: 900px) {
+    .business-card {
+      transform: scale(0.91); /* 0.88 + 0.03 = 0.91 */
+      transform-origin: center center;
+      margin-top: 0;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+        margin-top: 40px;
+      }
+    }
+    
+    .signature-card {
+      transform: scale(0.95); /* 0.92 + 0.03 = 0.95 */
+      transform-origin: center center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+    
+    .main-canvas {
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* MacBook Air 13" 和普通笔记本 (800-900px 高度) */
+  @media (max-height: 900px) and (min-height: 800px) {
+    .business-card {
+      transform: scale(0.83); /* 0.8 + 0.03 = 0.83 */
+      transform-origin: center center;
+      margin-top: 0;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+        margin-top: 40px;
+      }
+    }
+    
+    .signature-card {
+      transform: scale(0.93); /* 0.9 + 0.03 = 0.93 */
+      transform-origin: center center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+    
+    .floating-form-panel {
+      height: calc(100vh - 100px);
+      top: 70px;
+    }
+    
+    .top-toolbar {
+      top: 80px;
+    }
+    
+    .main-canvas {
+      top: 40px;
+      bottom: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* 普通14寸笔记本 768p (1366x768 等低分辨率) */
+  @media (max-height: 800px) and (min-height: 700px) {
+    .business-card {
+      transform: scale(0.78); /* 0.75 + 0.03 = 0.78 */
+      transform-origin: center center;
+      margin-top: 0;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+        margin-top: 40px;
+      }
+    }
+    
+    .signature-card {
+      transform: scale(0.88); /* 0.85 + 0.03 = 0.88 */
+      transform-origin: center center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+    
+    .floating-form-panel {
+      height: calc(100vh - 80px);
+      top: 60px;
+    }
+    
+    .top-toolbar {
+      top: 70px;
+    }
+    
+    .main-canvas {
+      top: 30px;
+      bottom: 10px;
+      padding: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* 极小屏幕处理 */
+  @media (max-height: 700px) {
+    .business-card {
+      transform: scale(0.68); /* 0.65 + 0.03 = 0.68 */
+      transform-origin: center center;
+      margin-top: 0;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+        margin-top: 40px;
+      }
+    }
+    
+    .signature-card {
+      transform: scale(0.81); /* 0.78 + 0.03 = 0.81 */
+      transform-origin: center center;
+      
+      &.exporting {
+        transform: scale(1) !important; /* 导出时使用原有100%比例 */
+      }
+    }
+    
+    .floating-form-panel {
+      height: calc(100vh - 60px);
+      top: 50px;
+    }
+    
+    .top-toolbar {
+      top: 60px;
+    }
+    
+    .main-canvas {
+      top: 20px;
+      bottom: 5px;
+      padding: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* 大屏优化 */
+  @media (min-width: 1600px) {
+    .floating-form-panel {
+      width: 380px;
+    }
+
+    .main-canvas {
+      right: 500px; /* 调整为对应新的面板宽度 */
+    }
+
+    .top-toolbar {
+      right: 430px; /* 紧贴大屏面板 */
+      left: auto;
+    }
+
+    .panel-content {
+      padding: 8px;
+    }
+
+    .form-card {
+      padding: 24px;
+    }
+  }

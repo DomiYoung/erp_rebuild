@@ -1,0 +1,101 @@
+.table_ag {
+  .ag-cell, .ag-full-width-row .ag-cell-wrapper.ag-row-group {
+    line-height:normal !important;
+    display: flex;
+    padding-top: 10px;
+    align-items: flex-start;
+    white-space: normal !important;
+    overflow: hidden; /* 隐藏超出单元格的内容 */
+    text-overflow: clip; /* 文本溢出时简单裁剪，不显示省略号 */
+  }
+  /* 或者如果只需要对特定列应用，可以添加一个自定义类 */
+  .ag-cell.custom-center-class {
+    display: flex;
+    align-items: center; /* 顶部对齐 */
+  }
+  .ag-root {
+    font-family: "Microsoft YaHei"!important;
+  }
+  .ag-tooltip {
+    max-width: 400px; /* 限制 tooltip 的最大宽度 */
+    max-height: 400px;
+    overflow: hidden;
+    white-space: normal; /* 允许文本换行 */
+    overflow-wrap: break-word; /* 在长单词或 URL 地址内部进行换行 */
+    word-wrap: break-word; /* 老版本的浏览器可能需要这个属性 */
+    padding: 15px;
+    line-height: 20px;
+  }
+  .ag-root-wrapper{
+    border: 1px solid #e0e0e0!important;
+  }
+  .ag-header{
+    border-bottom: 1px solid #e0e0e0!important;
+  }
+
+  .ag-header-cell, .ag-header-group-cell{
+    background-color: #f2f3f5 !important;
+    padding-left: 3px !important;
+  }
+
+  .ag-header-cell-text {
+    font-size: 12px;
+    color: #333;
+  }
+
+  .ag-overlay-no-rows-center {
+    display: none !important;
+  }
+  // 列表样式
+  .ag-cell-focus,
+  .ag-cell,
+  .ag-ltr .ag-cell-focus:not(.ag-cell-range-selected) {
+    border: 0;
+  }
+  .ag-cell {
+    border: 0 !important;
+    padding: 10px 0 0 0;
+  }
+  .ag-grid-striped-row{
+    background:#F9F9F9 !important;
+    .span-item,.bg {
+      background-color: #F9F9F9;
+    }
+  }
+  .ag-row-hover{
+    background-color: #EBF1F1;
+    .hoverG,.bg {
+      background-color: #EBF1F1;
+    }
+  }
+  .ag-row-focus{
+    background-color: #B8CFCE !important;
+    .hoverG,.bg {
+      background-color: #B8CFCE !important;
+    }
+  }
+  .header-center .ag-header-cell-label{
+    justify-content: center;
+  }
+  .borderR {
+    border-right: 1px solid #d7d7d7 !important;
+  }
+  .span-item {
+    background-color: #fcfcfc;
+    border-bottom: 1px solid #d7d7d7 !important;
+  }
+  .bg{
+    background-color: #fcfcfc;
+  }
+  .zbWorkClass{
+    .liveCommission{
+      width: 300px;
+    }
+  }
+  .list_pdL10{
+    padding-left: 10px;
+  }
+  .list_pdR10{
+    padding-right: 10px;
+  }
+}

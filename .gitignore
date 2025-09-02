@@ -1,0 +1,33 @@
+node_modules
+
+# 大文件优化
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# 字体文件 (如果不需要版本控制)
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 构建输出
+dist/
+build/
+target/

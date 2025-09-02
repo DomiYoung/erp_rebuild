@@ -1,0 +1,175 @@
+// CommonForm 组件样式
+.common-detail {
+  .import-opr-container {
+    margin-bottom: 10px;
+  }
+
+  .flex_end {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  // 表格样式
+  /deep/.tableStyle2 {
+    .elx-table .is--checked.elx-cell--checkbox .elx-checkbox--icon:before,
+    .elx-table .is--indeterminate.elx-cell--checkbox .elx-checkbox--icon:before,
+    .is--checked.elx-table--filter-option .elx-checkbox--icon:before,
+    .is--indeterminate.elx-table--filter-option .elx-checkbox--icon:before {
+      background-color: #4D939F;
+      border-color: #4D939F;
+    }
+  }
+
+  // 响应式样式
+  @media (min-width: 1400px) {
+    /deep/.tableStyle2 {
+      .elx-table .elx-cell--checkbox .elx-checkbox--icon,
+      .elx-table--filter-option .elx-checkbox--icon {
+        font-size: 16px !important;
+      }
+    }
+  }
+
+  // 头部信息容器
+  .headInfo-container {
+    padding: 10px 0;
+    
+    .opr-header-container {
+      width: 100%;
+    }
+  }
+
+  // 按钮样式
+  .hasIcon-btn {
+    &.color333 {
+      color: #333;
+    }
+    
+    &.primary-btn {
+      // primary button styles
+    }
+  }
+
+  // 标签样式
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  // 表单容器
+  .form-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  // 表单项样式
+  .form-item {
+    margin-bottom: 20px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 分组样式
+  .form-group {
+    margin-bottom: 30px;
+    
+    .group-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+  }
+
+  // 操作按钮组
+  .operation-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    
+    .el-button {
+      margin: 0;
+    }
+  }
+
+  // 分页导航
+  .pagination-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    .nav-button {
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+  }
+
+  // 错误提示
+  .error-tip {
+    color: #f56c6c;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  // 加载状态
+  .loading-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  // 移动端适配
+  @media (max-width: 768px) {
+    .headInfo-container {
+      padding: 5px 0;
+    }
+    
+    .form-container {
+      padding: 15px;
+    }
+    
+    .operation-buttons {
+      justify-content: center;
+      
+      .el-button {
+        flex: 1;
+        min-width: 100px;
+      }
+    }
+  }
+
+  // 打印样式
+  @media print {
+    .operation-buttons,
+    .pagination-nav,
+    .header {
+      display: none !important;
+    }
+    
+    .form-container {
+      box-shadow: none;
+      border: 1px solid #ddd;
+    }
+  }
+}

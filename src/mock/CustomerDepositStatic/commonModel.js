@@ -1,0 +1,29 @@
+/*
+ * @Author: etong
+ * @Date: 2021-07-29 13:40:11
+ * @LastEditTime: 2021-12-31 17:37:57
+ * @LastEditors: your name
+ * @Description:
+ * @FilePath: \oak\src\mock\CustomerDepositStatic\commonModel.js
+ * Think first, Program later
+ */
+const modelData = {
+  // 对账申请单
+  'DocModel': 'CustomerDepositStatic',
+  'moduleName': 'nc', // 后端业务模块
+  'editIsShowDetailList': false, // 编辑时是否显示明细列表
+  'detailIsShowDetailList': true, // 详情时是否需要显示明细列表
+  'orderStatusCode': 'status', // 详情列表需要用到的不固定的单据状态字段code
+  'isShowDetailPreNextBtn': false, // 是否显示上下页
+  'isShowDetailEditBtn': false, // 详情是否显示编辑按钮 去编辑等类似编辑按钮
+  'isShowNetWork': false, // 是否显示关系网
+  'isShowOperationBtn': false, // 列表、详情界面是否展示操作栏按钮[删除][导出]
+  'list': {
+    'queryName': 'GetCustomerDepositStatic',
+    'isCanEditTable': true, // 是否显示勾选框
+    'isShowContextmenu': false // 是否展示右键弹框
+
+  }
+
+}
+export default modelData

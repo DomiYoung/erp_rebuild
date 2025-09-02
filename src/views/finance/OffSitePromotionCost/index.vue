@@ -1,0 +1,246 @@
+<template>
+<!-- 站外推广费导入 -->
+  <div class=" padding-10-container">
+    <div class="filter-container">
+      <AdvancedSearch class="filter-item" ref="advancedSearch" :isShowMore="false" @clearQuery="clearQuery">
+        <div slot="searchHeader">
+          <el-date-picker v-trim v-model="listQuery.year_month" value-format="yyyy-MM" type="month" placeholder="账期" style="width: 200px;" class="filter-item" @keyup.enter.native="handleFilter">
+          </el-date-picker>
+          <el-input v-trim v-model="listQuery.brand_name" placeholder="请输入品牌名称" clearable style="width: 200px;" class="filter-item" @keyup.enter.native="handleFilter"></el-input>
+        </div>
+        <div slot="searchButton" class="searchButton">
+          <div>
+            <el-button v-waves class="filter-item" type="primary" icon="el-icon-search" @click="handleFilter"></el-button>
+          </div>
+          <div>
+            <el-button v-waves class="filter-item primary-btn hasIcon-btn" round type="primary" icon="el-icon-upload2" @click="handleCreater(2)">上传站外费用</el-button>
+          </div>
+        </div>
+      </AdvancedSearch>
+    </div>
+    <CommonTable :list="list" :listQuery="listQuery" :total="total" :fieldConf="fieldConf" height="72vh" :listLoading="listLoading" @refresh="getList"></CommonTable>
+    <el-dialog title="上传" :visible.sync="dialogFormVisible" :append-to-body="true" width="30%">
+      <el-form class="ruleFormPaper" :model="formPaper" ref="formPaper" :rules="rulesPaper" label-position="right" label-width="110px">
+        <el-form-item label="记账期间" prop="cost_date">
+          <el-date-picker v-trim v-model="formPaper.cost_date" style="width:100%" value-format="yyyy-MM" type="month" placeholder="账期">
+          </el-date-picker>
+          <span class="gray fz-s">请选择此次上传文件应计算在所属的月份</span>
+        </el-form-item>
+        <el-form-item label="上传" prop="file_path">
+          <UploadFile :files="formPaper.file_path" v-if="dialogFormVisible" id="logo" :acceptedFiles="'.xlsx,.xls,.csv'" :maxFiles="1" :disabled='true' @changeFileName="changeFileName" @changeFile="changeFile"></UploadFile>
+          <span class="gray  fz-s">请上传店铺后台直接导出的Excel文件</span>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="dialogFormVisible = false">关闭</el-button>
+        <el-button :loading="btnLoading" type="primary" @click="submitSave()">保存</el-button>
+      </div>
+    </el-dialog>
+  </div>
+
+</template>
+
+<script>
+import { GetBaseData, GetShopByClearingShop } from "@/api/common";
+import {
+  GetProfitCenterOutsideList,
+  ImportProfitCenterOutside,
+  CompareProfitCenterOutside
+} from "@/api/financialStatement/financialStatement";
+import waves from "@/directive/waves"; // Waves directive
+import { parseTime, amountFormat } from "@/utils/index";
+import AdvancedSearch from "@/components/AdvancedSearch";
+import Contextmenu from "@/components/Contextmenu";
+import CommonTable from "@/components/CommonTable";
+import UploadFile from "@/components/UploadFile";
+export default {
+  name: "OffSitePromotionCost",
+  components: {
+    AdvancedSearch,
+    Contextmenu,
+    CommonTable,
+    UploadFile
+  },
+  directives: {
+    waves
+  },
+  props: {},
+  data() {
+    return {
+      tableKey: 0,
+      total: 0,
+      listLoading: false, //加载loading
+      dialogFormVisible: false, //
+      baseInfo: [],
+      listQuery: {
+        page_size: 50,
+        page_no: 1
+      }, //搜索条件
+      list: [],
+      activeTableRow: {},
+      fieldConf: {},
+      slotProps: {}, // commonTable点击右键回传的当前条对应的所有数据
+      formPaper: {
+        cost_date: "",
+        file_path: "",
+        file_name: ""
+      },
+      rulesPaper: {
+        cost_date: [
+          { required: true, message: "请选择记账期间", trigger: "blur" }
+        ],
+        file_path: [{ required: true, message: "请上传文件", trigger: "blur" }]
+      },
+      type: 1, //1：站内 2：站外
+      btnLoading: false
+    };
+  },
+  computed: {},
+  watch: {},
+  //生命周期 - 创建完成（可以访问当前this实例）
+  created() {
+    this.getInfo();
+    this.getList();
+  },
+  //生命周期 - 挂载完成（可以访问DOM元素）
+  mounted() {},
+  methods: {
+    /**
+     * @description: 清空查询条件
+     * @param {*}
+     * @return {*}
+     */
+
+    clearQuery() {
+      this.$refs["searchForm"].resetFields();
+      this.listQuery.page_no = 0;
+      this.handleFilter();
+    },
+    /**
+     * @description: 获取列表
+     * @param {*}
+     * @return {*}
+     */
+    getList(data = {}) {
+      let { tableListQuery = {} } = data;
+      this.listLoading = true;
+      let listQuery = Object.assign({}, this.listQuery);
+      GetProfitCenterOutsideList({
+        ...listQuery,
+        ...tableListQuery
+      }).then(response => {
+        this.listLoading = false;
+        if (response.data.res_status_code == 0) {
+          this.list = response.data.res_content.data_list;
+          this.total = response.data.res_content.total_count;
+          this.fieldConf = response.data.res_content.field_conf;
+          if (this.$refs.table) {
+            this.$refs.table.bodyWrapper.scrollTop = 0;
+          }
+        } else {
+          this.$message({
+            type: "error",
+            message: response.data.res_message
+          });
+        }
+      });
+    },
+    /**
+     * @description: 获取下拉框数据
+     * @param {*}
+     * @return {*}
+     */
+    async getInfo() {
+    },
+    /**
+     * @description:
+     * @param {*}
+     * @return {*}
+     */
+    handleFilter() {
+      this.listQuery.page_no = 1;
+      this.getList();
+    },
+    changeFile(i) {
+      this.formPaper.file_path = i;
+    },
+    changeFileName(i) {
+      this.formPaper.file_name = i;
+    },
+    handleImport(){
+      this.btnLoading = true;
+      ImportProfitCenterOutside(this.formPaper).then(response => {
+        if (response.data.res_status_code == 0) {
+        this.$message({
+          type: "success",
+          message: "上传成功"
+        });
+        this.dialogFormVisible = false;
+        this.getList();
+        } else {
+          this.$message({
+            type: "error",
+            message: response.data.res_message
+          });
+        }
+        this.btnLoading = false;
+      });
+    },
+    submitSave() {
+      this.$refs["formPaper"].validate(valid => {
+        if (valid) {
+          this.btnLoading = true;
+          CompareProfitCenterOutside(this.formPaper).then(response => {
+            if (response.data.res_status_code == 0) {
+              if(response.data.res_content.statue == 1){
+                this.$confirm('该数据已存在数据库，重复导入将会使上一次导入数据失效，是否导入此文件?', '提示', {
+                  confirmButtonText: '确定',
+                  cancelButtonText: '取消',
+                  type: 'warning'
+                }).then(() => {
+                  this.$set(this.formPaper, 'sync_statue', 1)
+                  this.handleImport()
+                }).catch(() => {
+                  this.btnLoading = false;
+                  this.$message({
+                    type: 'info',
+                    message: '已取消导入'
+                  });          
+                });
+              }else{
+                this.$set(this.formPaper, 'sync_statue', 0)
+                this.handleImport()
+              }
+            } else {
+              this.$message({
+                type: "error",
+                message: response.data.res_message
+              });
+            }
+            // this.btnLoading = false;
+          });
+        }
+      });
+    },
+    handleCreater(type) {
+      this.dialogFormVisible = true;
+      this.type = type;
+      this.$nextTick(() => {
+        this.$refs["formPaper"].resetFields();
+      });
+    }
+  },
+  //beforeCreate() {}, //生命周期 - 创建之前
+  //beforeMount() {}, //生命周期 - 挂载之前
+  //beforeUpdate() {}, //生命周期 - 更新之前
+  //updated() {}, //生命周期 - 更新之后
+  //beforeDestroy() {}, //生命周期 - 销毁之前
+  destroyed() {} //生命周期 - 销毁完成
+  //activated() {}, //如果页面有keep-alive缓存功能，这个函数会触发
+};
+</script>
+<style lang='scss' scoped>
+/deep/ .advancedBtn {
+  margin: 0px 0 -20px 0;
+}
+</style>

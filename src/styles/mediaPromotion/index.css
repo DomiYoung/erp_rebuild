@@ -1,0 +1,163 @@
+.tableS .activeRow {
+    background: #f1f2f5;
+}
+
+.packagePrice {
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 14px;
+    line-height: 18px;
+    margin: 0 auto;
+    writing-mode: vertical-lr;
+    /*从左向右 从右向左是 writing-mode: vertical-rl;*/
+    color: #fff;
+    background: #333;
+}
+
+.tableS .package {
+    background-color: #4d939f !important;
+    padding: 0;
+    color: #fff;
+}
+
+.tableS .hidden {
+    visibility: hidden;
+}
+
+.tableS .package .cell {
+    padding: 0;
+}
+
+.tableS .sort-caret.ascending {
+    border-bottom-color: #C0C4CC;
+}
+
+.tableS .sort-caret.descending {
+    border-top-color: #C0C4CC;
+}
+
+.image {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.allmeadiafilter {
+    padding: 10px;
+    margin: 0 0 10px 0;
+}
+
+.newprice {
+    color: #b81c29;
+}
+.newprice1{
+    color: #F56C6C
+}
+
+.dataItem {
+    border-left: 1px solid #ddd;
+    padding: 0 30px;
+    margin: 20px 0;
+}
+
+.dataItem:nth-child(1) {
+    border: 0;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.packagePrice {
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 14px;
+    line-height: 18px;
+    margin: 0 auto;
+    writing-mode: vertical-lr;
+    /*从左向右 从右向左是 writing-mode: vertical-rl;*/
+    color: #fff;
+    background: #333;
+}
+
+.btn {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.red {
+    color: red;
+}
+
+.promotionSchemeList .el-tabs .el-tabs__item.is-active {
+    border-top: 3px solid #4d939f;
+    color: #4d939f;
+}
+
+.promotionSchemeList .el-tabs .el-tabs__item {
+    color: #7f7f7f;
+}
+
+.promotionSchemeList .el-tabs .el-tabs__item:hover {
+    color: #4d939f;
+}
+
+.titcheck i{
+    font-size: 26px;
+}
+.input_error .el-input__inner,.input_error textarea{
+    border:1px solid #F56C6C;
+}
+.input_error .el-input__inner:focus{
+    border-color: #F56C6C;
+}
+.input_error .el-input.is-focus .el-input__inner{
+    border-color: #F56C6C;
+}
+/* end */
+.promotiontation .el-table tbody tr:hover>td {
+    background-color:#ffffff!important
+}
+
+.tableSRevised.el-table .cell {
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 12px;
+}
+.tableSCheckList td{
+    padding: 0!important;
+    height: 50px;
+    line-height: 50px;
+  }
+.newAddScheme  .el-form-item--mini.el-form-item {
+    margin-bottom: 0;
+}
+.canClick {
+    color: #6e8af9;
+    cursor: pointer;
+    font-weight: 700;
+}
+.info_color {
+    color: #909399;
+}
+.dange_color {
+    color: #F56C6C;
+}
+.warning_color {
+    color: #E6A23C;
+}
+.success_color {
+    color: #67C23A;
+}

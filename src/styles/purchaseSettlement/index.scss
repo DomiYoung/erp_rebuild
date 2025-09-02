@@ -1,0 +1,107 @@
+.el-table th div {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.tableStyle3 th div {
+  line-height: 18px;
+}
+
+.dialog-footer {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.min_130 {
+  min-width: 130px;
+}
+
+.min_90 {
+  min-width: 90px;
+}
+
+// 未核销金额、汇率差
+.left_footer {
+  font-size: 13px;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 15px;
+  margin: 0 0 10px 0;
+  border-radius: 4px;
+}
+
+// 详情计算金额底部样式
+.amount_footer {
+  margin-top: 20px;
+  font-size: 13px;
+  text-align: right;
+
+  span {
+    display: inline-block;
+    font-size: 14px
+  }
+
+  ;
+
+  .orangeColor {
+    font-size: 18px;
+  }
+
+  .fz-s {
+    font-size: 12px;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+    height: 18px;
+    line-height: 18px;
+    clear: both;
+  }
+
+  ;
+}
+
+// 金额分割线
+.amount_line {
+  float: right;
+  width: 400px;
+  margin: 0 0 5px 0;
+  border-bottom: 1px solid #aaaaaa;
+}
+
+.bor-bottom {
+  border-bottom: 1px solid #E4E7ED;
+}
+
+// 详情右上角跳转
+.topRightLink {
+  font-size: 14px;
+  border-left: 1px solid #E4E7ED;
+  padding: 3px 15px 3px 5px;
+
+  .amount {
+    font-size: 18px;
+    color: var(--common_color);
+  }
+}
+
+.confirmCls {
+
+  .el-message-box__title,
+  .el-message-box__message p {
+    font-size: 16px;
+  }
+}
+
+.goods_icon {
+  display: inline-block;
+  padding: 2px 4px;
+  width: 23px;
+  height: 23px;
+  color: #fff;
+  text-align: center;
+}
+
+.bgRed{
+  background: red;
+}
